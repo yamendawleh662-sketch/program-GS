@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شعبة الجراحة العامة - جدول الدوام والمناوبات شهر آب 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent: #0284c7;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shift-color: #ef4444;
+            --clinic-color: #059669;
+            --op-color: #d97706;
+            --ward-color: #7c3aed;
+            --radius: 12px;
+            --shadow: 0 4px 15px -1px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            padding-bottom: 50px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        .category-badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Navigation Tabs */
+        .nav-container {
+            max-width: 1200px;
+            margin: -20px auto 25px auto;
+            padding: 0 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: var(--radius);
+            padding: 6px;
+            box-shadow: var(--shadow);
+            gap: 6px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 18px;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.3);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #f1f5f9;
+            color: var(--text-dark);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Search & Filter Controls */
+        .controls-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            align-items: center;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-group label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .control-group select, .control-group input {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+            background: #f8fafc;
+        }
+
+        .control-group select:focus, .control-group input:focus {
+            border-color: var(--primary-light);
+            background: white;
+        }
+
+        /* Doctor Profile Selector Section */
+        .profile-selector {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+
+        .doc-chip {
+            padding: 10px 14px;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .doc-chip:hover {
+            border-color: var(--primary-light);
+            background: #e0f2fe;
+        }
+
+        .doc-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .doc-group-tag {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(0,0,0,0.1);
+        }
+
+        /* Daily Timeline Cards */
+        .day-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .day-header {
+            background: #f8fafc;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .day-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .day-date {
+            font-size: 13px;
+            color: var(--text-muted);
+            background: #e2e8f0;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .day-sections {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .section-box {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid;
+        }
+
+        .sec-shift { color: var(--shift-color); border-color: var(--shift-color); }
+        .sec-clinic { color: var(--clinic-color); border-color: var(--clinic-color); }
+        .sec-op { color: var(--op-color); border-color: var(--op-color); }
+        .sec-ward { color: var(--ward-color); border-color: var(--ward-color); }
+
+        .person-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 3px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .person-tag .level {
+            font-size: 10px;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .highlight-me {
+            background: #fef08a !important;
+            border-color: #eab308 !important;
+            font-weight: 800 !important;
+        }
+
+        /* Personal View Summary Cards */
+        .doctor-summary-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 18px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+
+        .stat-card.shifts { border-color: var(--shift-color); }
+        .stat-card.clinics { border-color: var(--clinic-color); }
+        .stat-card.ops { border-color: var(--op-color); }
+        .stat-card.wards { border-color: var(--ward-color); }
+
+        .stat-num {
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        /* Tables for full schedules */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--text-dark);
+            padding: 12px 15px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .signatures {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .sig-item {
+            text-align: center;
+        }
+
+        .sig-title {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .sig-name {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text-dark);
+        }
+
+        .colleague-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .colleague-badge {
+            background: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>شعبة الجراحة العامة - جدول الدوام والمناوبات</h1>
+        <p>شهر آب (August) 2026 | المنظومة التفاعلية الشاملة للأطباء المقيمين</p>
+        <div class="category-badges">
+            <span class="badge">الفئة أ (6 مقيمين)</span>
+            <span class="badge">الفئة ب (7 مقيمين)</span>
+            <span class="badge">الفئة ج (7 مقيمين)</span>
+        </div>
+    </header>
+
+    <div class="nav-container">
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('profileTab')">
+                👤 الملف الشخصي والتقاطع
+            </button>
+            <button class="tab-btn" onclick="switchTab('dailyTab')">
+                📅 جدول اليوم والزملاء المداومين
+            </button>
+            <button class="tab-btn" onclick="switchTab('masterShiftTab')">
+                🚨 جدول المناوبات الكامل
+            </button>
+            <button class="tab-btn" onclick="switchTab('masterAdminTab')">
+                📋 جدول الدوام الإداري (عيادة/عمليات/جناح)
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- TAB 1: DOCTOR PROFILE & CROSS MATCH -->
+        <div id="profileTab" class="tab-content">
+            <div class="profile-selector">
+                <h2 style="font-size: 18px; color: var(--primary);">اختر اسمك أو اسم الطبيب لعرض تفاصيل الدوام والمناوبات:</h2>
+                <div style="margin-top: 10px; display: flex; gap: 10px;">
+                    <input type="text" id="docSearch" placeholder="بحث عن اسم طبيب..." onkeyup="filterDocChips()" style="padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; width: 100%; max-width: 300px;">
+                </div>
+                <div class="doctor-grid" id="doctorChipsContainer">
+                    <!-- Dynamic Doctor Chips -->
+                </div>
+            </div>
+
+            <div id="doctorProfileView" style="display: none;">
+                <div class="doctor-summary-bar">
+                    <div class="stat-card shifts">
+                        <div class="stat-label">إجمالي المناوبات</div>
+                        <div class="stat-num" id="statShifts" style="color: var(--shift-color);">0</div>
+                    </div>
+                    <div class="stat-card clinics">
+                        <div class="stat-label">أيام العيادة</div>
+                        <div class="stat-num" id="statClinics" style="color: var(--clinic-color);">0</div>
+                    </div>
+                    <div class="stat-card ops">
+                        <div class="stat-label">أيام العمليات</div>
+                        <div class="stat-num" id="statOps" style="color: var(--op-color);">0</div>
+                    </div>
+                    <div class="stat-card wards">
+                        <div class="stat-label">أيام الجناح</div>
+                        <div class="stat-num" id="statWards" style="color: var(--ward-color);">0</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 15px; font-size: 16px; color: var(--primary);" id="selectedDocTitle">برنامج الدوام والتقاطعات للطبيب: </h3>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>اليوم</th>
+                                <th>المناوبة (Shift)</th>
+                                <th>الدوام الإداري (صباحي)</th>
+                                <th>من يداوم معك بالمناوبة؟</th>
+                                <th>من يداوم معك بالنشاط الإداري؟</th>
+                            </tr>
+                        </thead>
+                        <tbody id="docPersonalTableBody">
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: DAILY SCHEDULE & TEAM -->
+        <div id="dailyTab" class="tab-content" style="display: none;">
+            <div class="controls-card">
+                <div class="control-group">
+                    <label>اختر اليوم/التاريخ:</label>
+                    <select id="dateSelect" onchange="renderDailyView()">
+                        <!-- Dynamic Options -->
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>تصفية حسب النشاط:</label>
+                    <select id="activityFilter" onchange="renderDailyView()">
+                        <option value="ALL">الكل</option>
+                        <option value="SHIFT">المناوبة فقط</option>
+                        <option value="CLINIC">العيادة فقط</option>
+                        <option value="OP">العمليات فقط</option>
+                        <option value="WARD">الجناح فقط</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="dailyCardsContainer">
+                <!-- Dynamic Day Card -->
+            </div>
+        </div>
+
+        <!-- TAB 3: MASTER SHIFT SCHEDULE -->
+        <div id="masterShiftTab" class="tab-content" style="display: none;">
+            <h2 style="font-size: 18px; margin-bottom: 15px; color: var(--primary);">جدول مناوبات مقيمين الجراحة العامة (آب 2026)</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اليوم</th>
+                            <th>التاريخ</th>
+                            <th>المناوب الخامس (5th)</th>
+                            <th>المناوب الرابع (4th)</th>
+                            <th>المناوب الثالث (3rd)</th>
+                            <th>المناوب الثاني (2nd)</th>
+                            <th>المناوب الأول (1st)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="masterShiftTableBody">
+                        <!-- Dynamic Shift Table -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 4: MASTER ADMIN SCHEDULE -->
+        <div id="masterAdminTab" class="tab-content" style="display: none;">
+            <h2 style="font-size: 18px; margin-bottom: 15px; color: var(--primary);">جدول الدوام الإداري (عيادة / عمليات / جناح)</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اليوم</th>
+                            <th>التاريخ</th>
+                            <th>العيادة</th>
+                            <th>العمليات</th>
+                            <th>الجناح</th>
+                        </tr>
+                    </thead>
+                    <tbody id="masterAdminTableBody">
+                        <!-- Dynamic Admin Table -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Management Signatures -->
+        <div class="signatures">
+            <div class="sig-item">
+                <div class="sig-title">مراقب الدوام</div>
+                <div class="sig-name">أ. حمدو الحمدو</div>
+            </div>
+            <div class="sig-item">
+                <div class="sig-title">رئيس المقيمين العام</div>
+                <div class="sig-name">د. يمان دانيال</div>
+            </div>
+            <div class="sig-item">
+                <div class="sig-title">رئيس قسم الجراحة العامة</div>
+                <div class="sig-name">د. أسامة درويش</div>
+            </div>
+            <div class="sig-item">
+                <div class="sig-title">مدير المشفي</div>
+                <div class="sig-name">د. عبد القادر فرح</div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        شعبة الجراحة العامة © 2026 - نظام تقاطع وتوزيع الدوام والمناوبات الذكي للمقيمين
+    </footer>
+
+    <script>
+        // Data Structure extracted precisely from both input images
+        const doctorsData = [
+            // Category A
+            { name: "شهد جيجة", cat: "أ" },
+            { name: "عبيدة بطرش", cat: "أ" },
+            { name: "أحمد الحميد", cat: "أ" },
+            { name: "أحمد موسى الحاجي / محمد شيخ موسى", cat: "أ" },
+            { name: "وليد الراعي", cat: "أ" },
+            { name: "عبدالله السبيل", cat: "أ" },
+            { name: "محمد نور سياف", cat: "أ" },
+            { name: "سنا بلط", cat: "أ" },
+            
+            // Category B
+            { name: "دعاء نعسان", cat: "ب" },
+            { name: "الأدهم عقيل", cat: "ب" },
+            { name: "صهيب رمضان / أمين محمود", cat: "ب" },
+            { name: "براء خرقي", cat: "ب" },
+            { name: "بامن دولة", cat: "ب" },
+            { name: "عبد الرحمن جريح", cat: "ب" },
+            { name: "آلاء دسوپي", cat: "ب" },
+            { name: "ليث خلف", cat: "ب" },
+            { name: "محمد نور عاصي", cat: "ب" },
+
+            // Category C
+            { name: "ميسون جديد", cat: "ج" },
+            { name: "أيمن لحام", cat: "ج" },
+            { name: "طارق حاج طالب / رنيم حاج حسين", cat: "ج" },
+            { name: "محمد مشهداني", cat: "ج" },
+            { name: "محمد الجمل", cat: "ج" },
+            { name: "رياض السيد", cat: "ج" },
+            { name: "محمد سرميني", cat: "ج" },
+            { name: "عبد الرحمن الحسن", cat: "ج" },
+
+            // External / Senior / Specific Residents listed in shifts
+            { name: "محمد سلامه", cat: "خاص" },
+            { name: "مجد الجعبي", cat: "خاص" },
+            { name: "آية الأيوبي", cat: "خاص" },
+            { name: "عبد المنعم رسلان", cat: "خاص" },
+            { name: "نجاح زينو", cat: "خاص" },
+            { name: "محمد نور حاجي", cat: "خاص" },
+            { name: "فاطمة صدور", cat: "خاص" },
+            { name: "صلاح الناشف", cat: "خاص" },
+            { name: "زينة التجاري", cat: "خاص" },
+            { name: "يازد سموني", cat: "خاص" },
+            { name: "لينا كورنصعان", cat: "خاص" },
+            { name: "يارا حاتم", cat: "خاص" },
+            { name: "فارس صايغ", cat: "خاص" },
+            { name: "عبير صباغ", cat: "خاص" },
+            { name: "سليمان شريف", cat: "خاص" },
+            { name: "رشيد كعكة", cat: "خاص" },
+            { name: "عباس العباس", cat: "خاص" },
+            { name: "نورشان شمس الدين", cat: "خاص" },
+            { name: "عبد الحميد باشا", cat: "خاص" },
+            { name: "محمد بصمه جي", cat: "خاص" },
+            { name: "محمود عبدالو", cat: "خاص" },
+            { name: "فريد السيد أحمد", cat: "خاص" },
+            { name: "محمد شاهين", cat: "خاص" },
+            { name: "ميساء مزراب", cat: "خاص" },
+            { name: "محمد باكير", cat: "خاص" },
+            { name: "شذى حاجي ولي", cat: "خاص" }
+        ];
+
+        // Days Schedule Array
+        const schedule = [
+            {
+                date: "2026/8/1", day: "السبت",
+                shifts: { L5: "محمد سلامه", L4: "مجد الجعبي", L3: "آية الأيوبي", L2: "عبد المنعم رسلان - نجاح زينو", L1: "ج" },
+                admin: { clinic: "-", op: "-", ward: "-" }
+            },
+            {
+                date: "2026/8/2", day: "الأحد",
+                shifts: { L5: "محمد نور حاجي", L4: "فاطمة صدور", L3: "صلاح الناشف - زينة التجاري", L2: "يازد سموني - لينا كورنصعان", L1: "ب" },
+                admin: { 
+                    clinic: "عبد الحميد باشا/محمد باكير - نورشان شمس الدين - محمد بصمه جي - محمود عبدالو/فريد السيد أحمد / ج",
+                    op: "عباس العباس/ يارا حاتم - فاطمة صدور - عبير صباغ - رشيد كعكة / أ",
+                    ward: "سليمان شريف / أ"
+                }
+            },
+            {
+                date: "2026/8/3", day: "الإثنين",
+                shifts: { L5: "يارا حاتم", L4: "فارس صايغ", L3: "عبير صباغ", L2: "سليمان شريف - رشيد كعكة", L1: "أ" },
+                admin: {
+                    clinic: "محمد حاجي/شذى حاجي ولي - ميساء مزراب - زينة التجاري - لينا كورنصعان / ب",
+                    op: "عبد الحميد باشا/محمد باكير - محمد بصمه جي - محمود عبدالو / ج",
+                    ward: "فريد السيد أحمد / ج"
+                }
+            },
+            {
+                date: "2026/8/4", day: "الثلاثاء",
+                shifts: { L5: "عباس العباس", L4: "نورشان شمس الدين", L3: "عبير صباغ", L2: "سليمان شريف - رشيد كعكة", L1: "ج" },
+                admin: {
+                    clinic: "محمد سلامه/محمد شاهين - مجد الجعبي - آية الأيوبي - عبد المنعم رسلان/ نجاح زينو / أ",
+                    op: "محمد حاجي/شذى حاجي ولي - ميساء مزراب - زينة التجاري - لينا كورنصعان / ب",
+                    ward: "يازد سموني / ب"
+                }
+            },
+            {
+                date: "2026/8/5", day: "الأربعاء",
+                shifts: { L5: "محمد نور حاجي", L4: "فاطمة صدور", L3: "صلاح الناشف - زينة التجاري", L2: "يازد سموني - لينا كورنصعان", L1: "ب" },
+                admin: {
+                    clinic: "عباس العباس/ يارا حاتم - فارس صايغ - عبير صباغ - رشيد كعكة/سليمان شريف / ج",
+                    op: "محمد سلامه/محمد شاهين - مجد الجعبي - آية الأيوبي - نجاح زينو / أ",
+                    ward: "عبد المنعم رسلان / أ"
+                }
+            },
+            {
+                date: "2026/8/6", day: "الخميس",
+                shifts: { L5: "عبد الحميد باشا", L4: "مجد الجعبي", L3: "محمد بصمه جي", L2: "محمود عبدالو - فريد السيد أحمد", L1: "أ" },
+                admin: {
+                    clinic: "عباس العباس/يارا حاتم - فاطمة صدور - عبير صباغ - رشيد كعكة/سليمان شريف / ب",
+                    op: "عباس العباس/يارا حاتم - فارس صايغ - عبير صباغ - سليمان شريف / ج",
+                    ward: "رشيد كعكة / ج"
+                }
+            },
+            {
+                date: "2026/8/7", day: "الجمعة",
+                shifts: { L5: "محمد شاهين", L4: "ميساء مزراب", L3: "آية الأيوبي", L2: "عبد المنعم رسلان - نجاح زينو", L1: "ج" },
+                admin: { clinic: "-", op: "-", ward: "-" }
+            },
+            {
+                date: "2026/8/8", day: "السبت",
+                shifts: { L5: "محمد باكير", L4: "فاطمة صدور", L3: "محمد بصمه جي", L2: "محمود عبدالو - فريد السيد أحمد", L1: "ب" },
+                admin: { clinic: "-", op: "-", ward: "-" }
+            },
+            {
+                date: "2026/8/9", day: "الأحد",
+                shifts: { L5: "شذى حاجي ولي", L4: "ميساء مزراب", L3: "صلاح الناشف - زينة التجاري", L2: "يازد سموني - لينا كورنصعان", L1: "أ" },
+                admin: {
+                    clinic: "عبد الحميد باشا/محمد باكير - نورشان شمس الدين - محمد بصمه جي- محمود عبدالو/فريد السيد أحمد / ب",
+                    op: "عباس العباس/يارا حاتم - فاطمة صدور - عبير صباغ - رشيد كعكة / أ",
+                    ward: "سليمان شريف / ج"
+                }
+            },
+            {
+                date: "2026/8/10", day: "الإثنين",
+                shifts: { L5: "محمد سلامه", L4: "مجد الجعبي", L3: "آية الأيوبي", L2: "عبد المنعم رسلان - نجاح زينو", L1: "ج" },
+                admin: {
+                    clinic: "محمد حاجي/شذى حاجي ولي - ميساء مزراب - زينة التجاري - يازد سموني/لينة كورنصعان / أ",
+                    op: "عبد الحميد باشا/محمد باكير - نورشان شمس الدين - محمد بصمه جي- محمود عبدالو/فريد السيد أحمد / ب",
+                    ward: "محمود عبدالو / ب"
+                }
+            },
+            {
+                date: "2026/8/11", day: "الثلاثاء",
+                shifts: { L5: "عباس العباس", L4: "فارس صايغ", L3: "عبير صباغ", L2: "سليمان شريف - رشيد كعكة", L1: "ب" },
+                admin: {
+                    clinic: "محمد سلامه/محمد شاهين - مجد الجعبي - أية الأيوبي - عبد المنعم رسلان/ نجاح زينو / ج",
+                    op: "محمد حاجي/شذى حاجي ولي - ميساء مزراب - زينة التجاري - يازد سموني / أ",
+                    ward: "لينة كورنصعان / أ"
+                }
+            },
+            {
+                date: "2026/8/12", day: "الأربعاء",
+                shifts: { L5: "شذى حاجي ولي", L4: "نورشان شمس الدين", L3: "صلاح الناشف - زينة التجاري", L2: "يازد سموني - لينا كورنصعان", L1: "أ" },
+                admin: {
+                    clinic: "عباس العباس/ يارا حاتم - فارس صايغ- عبير صباغ- رشيد كعكة/سليمان شريف / ب",
+                    op: "محمد سلامه/محمد شاهين - مجد الجعبي - أية الأيوبي - عبد المنعم رسلان / ج",
+                    ward: "نجاح زينو / ج"
+                }
+            },
+            {
+                date: "2026/8/13", day: "الخميس",
+                shifts: { L5: "محمد باكير", L4: "مجد الجعبي", L3: "محمد بصمه جي", L2: "محمود عبدالو - فريد السيد أحمد", L1: "ج" },
+                admin: {
+                    clinic: "عباس العباس/ يارا حاتم - فاطمة صدور - عبير صباغ - رشيد كعكة/سليمان شريف / أ",
+                    op: "عباس العباس/ يارا حاتم - فارس صايغ- عبير صباغ - سليمان شريف / ب",
+                    ward: "رشيد كعكة / ب"
+                }
+            },
+            {
+                date: "2026/8/14", day: "الجمعة",
+                shifts: { L5: "محمد سلامه", L4: "ميساء مزراب", L3: "آية الأيوبي", L2: "عبد المنعم رسلان - نجاح زينو", L1: "ب" },
+                admin: { clinic: "-", op: "-", ward: "-" }
+            },
+            {
+                date: "2026/8/15", day: "السبت",
+                shifts: { L5: "محمد نور حاجي", L4: "فاطمة صدور", L3: "صلاح الناشف - زينة التجاري", L2: "يازد سموني - لينا كورنصعان", L1: "أ" },
+                admin: { clinic: "-", op: "-", ward: "-" }
+            },
+            {
+                date: "2026/8/16", day: "الأحد",
+                shifts: { L5: "محمد شاهين", L4: "فارس صايغ", L3: "آية الأيوبي", L2: "عبد المنعم رسلان - نجاح زينو", L1: "ج" },
+                admin: {
+                    clinic: "عبد الحميد باشا/محمد باكير - نورشان شمس الدين - محمد بصمه جي- محمود عبدالو/فريد السيد أحمد / أ",
+                    op: "عباس العباس/ يارا حاتم - فاطمة صدور - عبير صباغ - رشيد كعكة / ب",
+                    ward: "سليمان شريف / ب"
+                }
+            },
+            {
+                date: "2026/8/17", day: "الإثنين",
+                shifts: { L5: "يارا حاتم", L4: "فارس صايغ", L3: "عبير صباغ", L2: "سليمان شريف - رشيد كعكة", L1: "ب" },
+                admin: {
+                    clinic: "محمد حاجي/شذى حاجي ولي - ميساء مزراب - زينة التجاري - يازد سموني/لينة كورنصعان / ج",
+                    op: "عبد الحميد باشا/محمد باكير - نورشان شمس الدين - محمد بصمه جي- محمود عبدالو/فريد السيد أحمد / ب",
+                    ward: "فريد السيد أحمد / ب"
+                }
+            },
+            {
+                date: "2026/8/18", day: "الثلاثاء",
+                shifts: { L5: "عباس العباس", L4: "نورشان شمس الدين", L3: "محمد بصمه جي", L2: "محمود عبدالو - فريد السيد أحمد", L1: "أ" },
+                admin: {
+                    clinic: "محمد سلامه/محمد شاهين - مجد الجعبي - أية الأيوبي - عبد المنعم رسلان/ نجاح زينو / ب",
+                    op: "محمد حاجي/شذى حاجي ولي - ميساء مزراب - زينة التجاري - لينة كورنصعان / ج",
+                    ward: "يازد سموني / ج"
+                }
+            },
+            {
+                date: "2026/8/19", day: "الأربعاء",
+                shifts: { L5: "شذى حاجي ولي", L4: "فاطمة صدور", L3: "صلاح الناشف - زينة التجاري", L2: "يازد سموني - لينا كورنصعان", L1: "ب" },
+                admin: {
+                    clinic: "عباس العباس/ يارا حاتم - فارس صايغ- عبير صباغ- رشيد كعكة/سليمان شريف / أ",
+                    op: "محمد سلامه/محمد شاهين - مجد الجعبي - أية الأيوبي - نجاح زينو / ب",
+                    ward: "عبد المنعم رسلان / ب"
+                }
+            },
+            {
+                date: "2026/8/20", day: "الخميس",
+                shifts: { L5: "محمد باكير", L4: "ميساء مزراب", L3: "محمد بصمه جي", L2: "محمود عبدالو - فريد السيد أحمد", L1: "أ" },
+                admin: {
+                    clinic: "عباس العباس/ يارا حاتم - فاطمة صدور - عبير صباغ- رشيد كعكة/سليمان شريف / ج",
+                    op: "عباس العباس/ يارا حاتم - فارس صايغ- عبير صباغ - سليمان شريف / أ",
+                    ward: "رشيد كعكة / أ"
+                }
+            },
+            {
+                date: "2026/8/21", day: "الجمعة",
+                shifts: { L5: "محمد شاهين", L4: "نورشان شمس الدين", L3: "عبير صباغ", L2: "سليمان شريف - رشيد كعكة", L1: "أ" },
+                admin: { clinic: "-", op: "-", ward: "-" }
+            },
+            {
+                date: "2026/8/22", day: "السبت",
+                shifts: { L5: "محمد نور حاجي", L4: "فاطمة صدور", L3: "صلاح الناشف - زينة التجاري", L2: "يازد سموني - لينا كورنصعان", L1: "ج" },
+                admin: { clinic: "-", op: "-", ward: "-" }
+            },
+            {
+                date: "2026/8/23", day: "الأحد",
+                shifts: { L5: "محمد سلامه", L4: "مجد الجعبي", L3: "آية الأيوبي", L2: "عبد المنعم رسلان - نجاح زينو", L1: "ب" },
+                admin: {
+                    clinic: "عبد الحميد باشا/محمد باكير - نورشان شمس الدين - محمد بصمه جي- محمود عبدالو/فريد السيد أحمد /ج",
+                    op: "عباس العباس/ يارا حاتم - فاطمة صدور - عبير صباغ - رشيد كعكة / ج",
+                    ward: "سليمان شريف / أ"
+                }
+            },
+            {
+                date: "2026/8/24", day: "الإثنين",
+                shifts: { L5: "يارا حاتم", L4: "فارس صايغ", L3: "عبير صباغ", L2: "سليمان شريف - رشيد كعكة", L1: "أ" },
+                admin: {
+                    clinic: "محمد حاجي/شذى حاجي ولي - ميساء مزراب - زينة التجاري - يازد سموني/لينة كورنصعان / ب",
+                    op: "عبد الحميد باشا/محمد باكير - نورشان شمس الدين - محمد بصمه جي- فريد السيد أحمد / ج",
+                    ward: "محمود عبدالو / ج"
+                }
+            },
+            {
+                date: "2026/8/25", day: "الثلاثاء",
+                shifts: { L5: "عباس العباس", L4: "نورشان شمس الدين", L3: "محمد بصمه جي", L2: "محمود عبدالو - فريد السيد أحمد", L1: "ج" },
+                admin: {
+                    clinic: "محمد سلامه/محمد شاهين - مجد الجعبي - أية الأيوبي - عبد المنعم رسلان/ نجاح زينو / أ",
+                    op: "محمد حاجي/شذى حاجي ولي - ميساء مزراب - زينة التجاري - يازد سموني / ب",
+                    ward: "لينة كورنصعان / ب"
+                }
+            },
+            {
+                date: "2026/8/26", day: "الأربعاء",
+                shifts: { L5: "شذى حاجي ولي", L4: "نورشان شمس الدين", L3: "صلاح الناشف - زينة التجاري", L2: "يازد سموني - لينا كورنصعان", L1: "ب" },
+                admin: {
+                    clinic: "عباس العباس/ يارا حاتم - فارس صايغ- عبير صباغ- رشيد كعكة/سليمان شريف / ج",
+                    op: "محمد سلامه/محمد شاهين - مجد الجعبي - أية الأيوبي - عبد المنعم رسلان / أ",
+                    ward: "نجاح زينو / أ"
+                }
+            },
+            {
+                date: "2026/8/27", day: "الخميس",
+                shifts: { L5: "عبد الحميد باشا", L4: "ميساء مزراب", L3: "محمد بصمه جي", L2: "محمود عبدالو - فريد السيد أحمد", L1: "أ" },
+                admin: {
+                    clinic: "عباس العباس/ يارا حاتم - فاطمة صدور - عبير صباغ - رشيد كعكة/سليمان شريف / ج",
+                    op: "عباس العباس/ يارا حاتم - فاطمة صدور - عبير صباغ - رشيد كعكة / ج",
+                    ward: "سليمان شريف / ج"
+                }
+            },
+            {
+                date: "2026/8/28", day: "الجمعة",
+                shifts: { L5: "يارا حاتم", L4: "فارس صايغ", L3: "عبير صباغ", L2: "سليمان شريف - رشيد كعكة", L1: "ج" },
+                admin: { clinic: "-", op: "-", ward: "-" }
+            },
+            {
+                date: "2026/8/29", day: "السبت",
+                shifts: { L5: "محمد شاهين", L4: "نورشان شمس الدين", L3: "آية الأيوبي", L2: "عبد المنعم رسلان - نجاح زينو", L1: "ب" },
+                admin: { clinic: "-", op: "-", ward: "-" }
+            },
+            {
+                date: "2026/8/30", day: "الأحد",
+                shifts: { L5: "محمد باكير", L4: "ميساء مزراب", L3: "محمد بصمه جي", L2: "محمود عبدالو - فريد السيد أحمد", L1: "أ" },
+                admin: {
+                    clinic: "عبد الحميد باشا/محمد باكير - نورشان شمس الدين - محمد بصمه جي- محمود عبدالو/فريد السيد أحمد / ب",
+                    op: "عباس العباس/ يارا حاتم - فاطمة صدور - عبير صباغ - رشيد كعكة / أ",
+                    ward: "سليمان شريف / ج"
+                }
+            },
+            {
+                date: "2026/8/31", day: "الإثنين",
+                shifts: { L5: "عبد الحميد باشا", L4: "مجد الجعبي", L3: "آية الأيوبي", L2: "عبد المنعم رسلان - نجاح زينو", L1: "ج" },
+                admin: {
+                    clinic: "محمد حاجي/شذى حاجي ولي - ميساء مزراب - زينة التجاري - يازد سموني/لينة كورنصعان / أ",
+                    op: "عبد الحميد باشا/محمد باكير - نورشان شمس الدين - محمد بصمه جي- محمود عبدالو / ب",
+                    ward: "فريد السيد أحمد / ب"
+                }
+            }
+        ];
+
+        let selectedDoctor = null;
+
+        // Initialize UI
+        window.onload = function() {
+            renderDoctorChips();
+            renderDateSelect();
+            renderDailyView();
+            renderMasterShiftTable();
+            renderMasterAdminTable();
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+
+        function renderDoctorChips() {
+            const container = document.getElementById('doctorChipsContainer');
+            container.innerHTML = '';
+            doctorsData.forEach(doc => {
+                const chip = document.createElement('div');
+                chip.className = 'doc-chip';
+                chip.onclick = () => selectDoctor(doc.name);
+                chip.innerHTML = `<span>${doc.name}</span> <span class="doc-group-tag">${doc.cat}</span>`;
+                chip.dataset.name = doc.name;
+                container.appendChild(chip);
+            });
+        }
+
+        function filterDocChips() {
+            const query = document.getElementById('docSearch').value.toLowerCase();
+            document.querySelectorAll('.doc-chip').forEach(chip => {
+                const name = chip.dataset.name.toLowerCase();
+                chip.style.display = name.includes(query) ? 'flex' : 'none';
+            });
+        }
+
+        function selectDoctor(docName) {
+            selectedDoctor = docName;
+            document.querySelectorAll('.doc-chip').forEach(chip => {
+                chip.classList.toggle('active', chip.dataset.name === docName);
+            });
+
+            document.getElementById('doctorProfileView').style.display = 'block';
+            document.getElementById('selectedDocTitle').innerText = `برنامج الدوام والتقاطعات للطبيب: ${docName}`;
+
+            let shiftsCount = 0;
+            let clinicCount = 0;
+            let opCount = 0;
+            let wardCount = 0;
+
+            const tbody = document.getElementById('docPersonalTableBody');
+            tbody.innerHTML = '';
+
+            schedule.forEach(item => {
+                let isOnShift = false;
+                let shiftLevel = '';
+                let shiftColleagues = [];
+
+                // Check Shift
+                const s = item.shifts;
+                // Group check (أ, ب, ج)
+                const docObj = doctorsData.find(d => d.name === docName);
+                const docCat = docObj ? docObj.cat : '';
+
+                let shiftString = `${s.L5} | ${s.L4} | ${s.L3} | ${s.L2} | الفئة ${s.L1}`;
+                
+                if (s.L5.includes(docName)) { isOnShift = true; shiftLevel = 'المناوب الخامس (5th)'; }
+                else if (s.L4.includes(docName)) { isOnShift = true; shiftLevel = 'المناوب الرابع (4th)'; }
+                else if (s.L3.includes(docName)) { isOnShift = true; shiftLevel = 'المناوب الثالث (3rd)'; }
+                else if (s.L2.includes(docName)) { isOnShift = true; shiftLevel = 'المناوب الثاني (2nd)'; }
+                else if (s.L1 === docCat) { isOnShift = true; shiftLevel = `المناوب الأول (الفئة ${docCat})`; }
+
+                if (isOnShift) shiftsCount++;
+
+                // Check Admin Duties
+                let adminDuty = 'راحة / عطلة';
+                let adminColleagues = [];
+
+                if (item.admin.clinic.includes(docName) || (item.admin.clinic.endsWith(docCat) && docCat !== '')) {
+                    adminDuty = '🩺 عيادة خارجية';
+                    clinicCount++;
+                    adminColleagues.push(`العيادة: ${item.admin.clinic}`);
+                }
+                if (item.admin.op.includes(docName) || (item.admin.op.endsWith(docCat) && docCat !== '')) {
+                    adminDuty = (adminDuty !== 'راحة / عطلة') ? adminDuty + ' + 🔪 عمليات' : '🔪 عمليات جراحية';
+                    opCount++;
+                    adminColleagues.push(`العمليات: ${item.admin.op}`);
+                }
+                if (item.admin.ward.includes(docName) || (item.admin.ward.endsWith(docCat) && docCat !== '')) {
+                    adminDuty = (adminDuty !== 'راحة / عطلة') ? adminDuty + ' + 🏥 جناح' : '🏥 متابعة الأجنحة';
+                    wardCount++;
+                    adminColleagues.push(`الجناح: ${item.admin.ward}`);
+                }
+
+                if (isOnShift || adminDuty !== 'راحة / عطلة') {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${item.date}</strong></td>
+                        <td>${item.day}</td>
+                        <td>${isOnShift ? `<span class="person-tag highlight-me">${shiftLevel}</span>` : '<span style="color:#94a3b8;">-</span>'}</td>
+                        <td><strong>${adminDuty}</strong></td>
+                        <td>
+                            <div class="colleague-box">
+                                ${isOnShift ? `<span class="colleague-badge">${shiftString}</span>` : '-'}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="colleague-box">
+                                ${adminColleagues.length > 0 ? adminColleagues.map(c => `<span class="colleague-badge">${c}</span>`).join(' ') : '-'}
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                }
+            });
+
+            document.getElementById('statShifts').innerText = shiftsCount;
+            document.getElementById('statClinics').innerText = clinicCount;
+            document.getElementById('statOps').innerText = opCount;
+            document.getElementById('statWards').innerText = wardCount;
+        }
+
+        function renderDateSelect() {
+            const select = document.getElementById('dateSelect');
+            select.innerHTML = '';
+            schedule.forEach((item, index) => {
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.innerText = `${item.day} (${item.date})`;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderDailyView() {
+            const idx = document.getElementById('dateSelect').value || 0;
+            const filter = document.getElementById('activityFilter').value;
+            const dayData = schedule[idx];
+
+            const container = document.getElementById('dailyCardsContainer');
+            container.innerHTML = `
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-title">📌 برنامج يوم ${dayData.day}</div>
+                        <div class="day-date">${dayData.date}</div>
+                    </div>
+                    <div class="day-sections">
+                        ${(filter === 'ALL' || filter === 'SHIFT') ? `
+                        <div class="section-box">
+                            <div class="section-title sec-shift">🚨 كادر المناوبة المسائية/الليلية</div>
+                            <p style="margin-bottom: 8px;"><strong>المناوب الخامس:</strong> <span class="person-tag">${dayData.shifts.L5}</span></p>
+                            <p style="margin-bottom: 8px;"><strong>المناوب الرابع:</strong> <span class="person-tag">${dayData.shifts.L4}</span></p>
+                            <p style="margin-bottom: 8px;"><strong>المناوب الثالث:</strong> <span class="person-tag">${dayData.shifts.L3}</span></p>
+                            <p style="margin-bottom: 8px;"><strong>المناوب الثاني:</strong> <span class="person-tag">${dayData.shifts.L2}</span></p>
+                            <p style="margin-bottom: 8px;"><strong>المناوب الأول:</strong> <span class="person-tag">الفئة (${dayData.shifts.L1})</span></p>
+                        </div>
+                        ` : ''}
+
+                        ${(filter === 'ALL' || filter === 'CLINIC') ? `
+                        <div class="section-box">
+                            <div class="section-title sec-clinic">🩺 كادر العيادات الخارجية</div>
+                            <p style="line-height: 1.6;">${dayData.admin.clinic}</p>
+                        </div>
+                        ` : ''}
+
+                        ${(filter === 'ALL' || filter === 'OP') ? `
+                        <div class="section-box">
+                            <div class="section-title sec-op">🔪 كادر عمليات الجراحة</div>
+                            <p style="line-height: 1.6;">${dayData.admin.op}</p>
+                        </div>
+                        ` : ''}
+
+                        ${(filter === 'ALL' || filter === 'WARD') ? `
+                        <div class="section-box">
+                            <div class="section-title sec-ward">🏥 كادر تغطية الأجنحة</div>
+                            <p style="line-height: 1.6;">${dayData.admin.ward}</p>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMasterShiftTable() {
+            const tbody = document.getElementById('masterShiftTableBody');
+            tbody.innerHTML = '';
+            schedule.forEach(s => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${s.day}</strong></td>
+                    <td>${s.date}</td>
+                    <td><span class="person-tag">${s.shifts.L5}</span></td>
+                    <td><span class="person-tag">${s.shifts.L4}</span></td>
+                    <td><span class="person-tag">${s.shifts.L3}</span></td>
+                    <td><span class="person-tag">${s.shifts.L2}</span></td>
+                    <td><span class="person-tag" style="background:#e0f2fe;">الفئة ${s.shifts.L1}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderMasterAdminTable() {
+            const tbody = document.getElementById('masterAdminTableBody');
+            tbody.innerHTML = '';
+            schedule.forEach(s => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${s.day}</strong></td>
+                    <td>${s.date}</td>
+                    <td>${s.admin.clinic}</td>
+                    <td>${s.admin.op}</td>
+                    <td>${s.admin.ward}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+    </script>
+</body>
+</html>
